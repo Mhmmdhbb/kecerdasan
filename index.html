@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="EcoSort — Sistem Klasifikasi Pengelolaan Sampah berbasis Naive Bayes. Menentukan Kompos, Daur Ulang, atau TPA secara otomatis.">
+  <title>EcoSort — Klasifikasi Sampah Naive Bayes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════ LANDING PAGE ═══════════════════════════ -->
+  <div id="landing-page">
+
+    <!-- NAVBAR -->
+    <nav class="lp-nav" id="landing-nav">
+      <div class="lp-nav__inner">
+        <a class="lp-nav__logo" href="#">
+          <div class="lp-nav__logo-icon">♻️</div>
+          <span>EcoSort</span>
+        </a>
+        <div class="lp-nav__links">
+          <button class="lp-nav__link" onclick="scrollToSection('features')">Fitur</button>
+          <button class="lp-nav__link" onclick="scrollToSection('how-it-works')">Cara Kerja</button>
+          <button class="lp-nav__link" onclick="scrollToSection('team')">Tim</button>
+        </div>
+        <div class="lp-nav__actions">
+          <button class="lp-btn lp-btn--ghost" onclick="openAuthPage('login')">Masuk</button>
+          <button class="lp-btn lp-btn--primary" onclick="openAuthPage('register')">Daftar Gratis</button>
+        </div>
+        <button class="lp-nav__hamburger" id="nav-hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="lp-nav__mobile" id="nav-mobile">
+        <button onclick="scrollToSection('features');closeMobileNav()">Fitur</button>
+        <button onclick="scrollToSection('how-it-works');closeMobileNav()">Cara Kerja</button>
+        <button onclick="scrollToSection('team');closeMobileNav()">Tim</button>
+        <button class="lp-btn lp-btn--ghost" onclick="openAuthPage('login')">Masuk</button>
+        <button class="lp-btn lp-btn--primary" onclick="openAuthPage('register')">Daftar</button>
+      </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="lp-hero" id="hero">
+      <div class="lp-hero__bg-blob"></div>
+      <div class="lp-hero__inner">
+        <div class="lp-hero__text">
+          <div class="lp-hero__pill">
+            <span class="lp-hero__pill-dot"></span>
+            Naive Bayes Classifier
+          </div>
+          <h1 class="lp-hero__title">
+            Sistem Klasifikasi<br>
+            Pengelolaan Sampah<br>
+            <span class="lp-hero__gradient">Berbasis Naive Bayes</span>
+          </h1>
+          <p class="lp-hero__desc">
+            Website ini membantu menentukan jenis pengelolaan sampah — <strong>Kompos</strong>, <strong>Daur
+              Ulang</strong>, atau <strong>TPA</strong> — secara otomatis, sekaligus memberikan edukasi pengelolaan
+            sampah yang benar kepada pengguna.
+          </p>
+          <div class="lp-hero__btns">
+            <button class="lp-btn lp-btn--accent lp-btn--lg" onclick="openAuthPage('login')">
+              ⚡ Mulai Klasifikasi
+            </button>
+            <button class="lp-btn lp-btn--outline lp-btn--lg" onclick="scrollToSection('how-it-works')">
+              📖 Pelajari Sistem
+            </button>
+          </div>
+          <div class="lp-hero__stats">
+            <div class="lp-hero__stat"><span class="lp-hero__stat-num">60+</span><span>Data Training</span></div>
+            <div class="lp-hero__stat-div"></div>
+            <div class="lp-hero__stat"><span class="lp-hero__stat-num">3</span><span>Kategori Kelas</span></div>
+            <div class="lp-hero__stat-div"></div>
+            <div class="lp-hero__stat"><span class="lp-hero__stat-num">5</span><span>Variabel Input</span></div>
+          </div>
+        </div>
+        <div class="lp-hero__visual">
+          <div class="lp-hero__card-float lp-hero__card-float--1">
+            <div class="lp-hero__cf-icon" style="background:var(--kompos-bg)">🌿</div>
+            <div>
+              <div class="lp-hero__cf-label">Kompos</div>
+              <div class="lp-hero__cf-val" style="color:var(--kompos)">Sampah Organik</div>
+            </div>
+          </div>
+          <div class="lp-hero__card-main">
+            <div class="lp-hero__cm-top">
+              <span class="lp-hero__cm-badge">🤖 Naive Bayes</span>
+            </div>
+            <div class="lp-hero__cm-bars">
+              <div class="lp-hero__cm-bar-row">
+                <span>Kompos</span>
+                <div class="lp-hero__cm-bar">
+                  <div style="width:78%;background:var(--kompos)"></div>
+                </div>
+                <span style="color:var(--kompos);font-weight:700">78%</span>
+              </div>
+              <div class="lp-hero__cm-bar-row">
+                <span>Daur Ulang</span>
+                <div class="lp-hero__cm-bar">
+                  <div style="width:15%;background:var(--daur)"></div>
+                </div>
+                <span style="color:var(--daur);font-weight:700">15%</span>
+              </div>
+              <div class="lp-hero__cm-bar-row">
+                <span>TPA</span>
+                <div class="lp-hero__cm-bar">
+                  <div style="width:7%;background:var(--tpa)"></div>
+                </div>
+                <span style="color:var(--tpa);font-weight:700">7%</span>
+              </div>
+            </div>
+            <div class="lp-hero__cm-result" style="background:var(--kompos-bg);color:var(--kompos)">
+              ✅ Hasil: <strong>Kompos</strong>
+            </div>
+          </div>
+          <div class="lp-hero__card-float lp-hero__card-float--2">
+            <div class="lp-hero__cf-icon" style="background:var(--daur-bg)">♻️</div>
+            <div>
+              <div class="lp-hero__cf-label">Daur Ulang</div>
+              <div class="lp-hero__cf-val" style="color:var(--daur)">Sampah Plastik</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── FEATURES ── -->
+    <section class="lp-section" id="features">
+      <div class="lp-section__header">
+        <div class="lp-badge">✨ Fitur Unggulan</div>
+        <h2>Fitur Lengkap untuk Klasifikasi Sampah</h2>
+        <p>Sistem ini dilengkapi berbagai fitur untuk membantu Anda mengklasifikasikan dan mengelola sampah secara
+          tepat.</p>
+      </div>
+      <div class="lp-features">
+        <div class="lp-feature-card">
+          <div class="lp-feature-card__icon" style="background:#eef2ff;color:var(--accent)">🤖</div>
+          <h3>Klasifikasi Otomatis</h3>
+          <p>Menentukan jenis pengelolaan sampah secara otomatis menggunakan Naive Bayes Classifier dengan Laplace
+            Smoothing.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-card__icon" style="background:var(--green-bg);color:var(--green)">📝</div>
+          <h3>Input Data Sampah</h3>
+          <p>Masukkan data berupa berat, jenis, tingkat bau, tekstur, dan warna sampah untuk proses klasifikasi yang
+            akurat.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-card__icon" style="background:var(--blue-bg);color:var(--blue)">📊</div>
+          <h3>Hasil Klasifikasi</h3>
+          <p>Menampilkan hasil klasifikasi — Kompos, Daur Ulang, atau TPA — lengkap dengan penjelasan cara pengelolaan.
+          </p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-card__icon" style="background:var(--amber-bg);color:var(--amber)">📚</div>
+          <h3>Edukasi Pengelolaan</h3>
+          <p>Menjelaskan definisi, ciri-ciri, dan cara pengolahan yang benar untuk setiap kategori sampah yang
+            terklasifikasi.</p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-card__icon" style="background:#fce7f3;color:#ec4899">🗄️</div>
+          <h3>Data Training</h3>
+          <p>Menampilkan 60+ data training yang digunakan untuk melatih sistem. Admin dapat menambah data training baru.
+          </p>
+        </div>
+        <div class="lp-feature-card">
+          <div class="lp-feature-card__icon" style="background:#f0fdf4;color:#16a34a">📋</div>
+          <h3>Riwayat Data Uji</h3>
+          <p>Menyimpan dan menampilkan seluruh riwayat input beserta hasil klasifikasi yang telah dilakukan pengguna.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── HOW IT WORKS ── -->
+    <section class="lp-steps-section" id="how-it-works">
+      <div class="lp-steps-section__inner">
+        <div class="lp-section__header">
+          <div class="lp-badge lp-badge--blue">🔄 Cara Kerja</div>
+          <h2>Bagaimana Sistem Bekerja?</h2>
+          <p>Proses klasifikasi sampah dilakukan dalam 4 langkah sederhana menggunakan algoritma Naive Bayes.</p>
+        </div>
+        <div class="lp-steps">
+          <div class="lp-step">
+            <div class="lp-step__num">1</div>
+            <div class="lp-step__icon">📦</div>
+            <h4>Input Data Sampah</h4>
+            <p>Masukkan karakteristik sampah: berat, jenis, bau, tekstur, dan warna</p>
+          </div>
+          <div class="lp-step__arrow">→</div>
+          <div class="lp-step">
+            <div class="lp-step__num">2</div>
+            <div class="lp-step__icon">🧮</div>
+            <h4>Proses Naive Bayes</h4>
+            <p>Sistem memproses data menggunakan algoritma Naive Bayes Classifier</p>
+          </div>
+          <div class="lp-step__arrow">→</div>
+          <div class="lp-step">
+            <div class="lp-step__num">3</div>
+            <div class="lp-step__icon">📈</div>
+            <h4>Hitung Probabilitas</h4>
+            <p>Menghitung probabilitas prior dan likelihood setiap kategori</p>
+          </div>
+          <div class="lp-step__arrow">→</div>
+          <div class="lp-step">
+            <div class="lp-step__num">4</div>
+            <div class="lp-step__icon">✅</div>
+            <h4>Hasil Klasifikasi</h4>
+            <p>Menampilkan kategori terbaik beserta edukasi pengelolaan sampah</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── EXAMPLES ── -->
+    <section class="lp-section" id="examples">
+      <div class="lp-section__header">
+        <div class="lp-badge lp-badge--green">🏷️ Contoh Hasil</div>
+        <h2>Contoh Hasil Klasifikasi</h2>
+        <p>Bagaimana sistem mengklasifikasikan berbagai jenis sampah ke kategori pengelolaan yang tepat.</p>
+      </div>
+      <div class="lp-examples">
+        <div class="lp-example-card">
+          <div class="lp-example-card__emoji">🥬</div>
+          <h4>Sampah Organik</h4>
+          <p>Sisa sayuran, buah, daun, makanan sisa dapur</p>
+          <div class="lp-example-card__arrow">↓</div>
+          <div class="lp-example-card__result lp-example-card__result--kompos">🌿 Kompos</div>
+        </div>
+        <div class="lp-example-card">
+          <div class="lp-example-card__emoji">🥤</div>
+          <h4>Sampah Plastik</h4>
+          <p>Botol, kemasan plastik, kaleng, kertas, kaca</p>
+          <div class="lp-example-card__arrow">↓</div>
+          <div class="lp-example-card__result lp-example-card__result--daur">♻️ Daur Ulang</div>
+        </div>
+        <div class="lp-example-card">
+          <div class="lp-example-card__emoji">🧹</div>
+          <h4>Sampah Residu</h4>
+          <p>Popok, tisu kotor, masker, styrofoam, pembalut</p>
+          <div class="lp-example-card__arrow">↓</div>
+          <div class="lp-example-card__result lp-example-card__result--tpa">🏗️ TPA</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── TEAM ── -->
+    <section class="lp-section" id="team">
+      <div class="lp-section__header">
+        <div class="lp-badge lp-badge--amber">👥 Tim Pengembang</div>
+        <h2>Tim di Balik EcoSort</h2>
+        <p>Dikembangkan oleh tim mahasiswa Informatika di bawah bimbingan dosen pembimbing.</p>
+      </div>
+      <div class="lp-team">
+        <div class="lp-team-card lp-team-card--featured">
+          <img class="lp-team-card__avatar lp-team-card__avatar--photo" src="https://i.ibb.co/whTZg10H/dosen.jpg"
+            alt="Yumarlin MZ">
+          <div class="lp-team-card__badge lp-team-card__badge--dosen">Dosen Pembimbing</div>
+          <h4>Yumarlin MZ</h4>
+          <p>Pembimbing akademik pengembangan sistem klasifikasi sampah berbasis Naive Bayes</p>
+        </div>
+        <div class="lp-team-card">
+          <img class="lp-team-card__avatar lp-team-card__avatar--photo" src="https://i.ibb.co/fG4FjRg5/habib.jpg"
+            alt="Moh Habib Jakiya">
+          <div class="lp-team-card__badge">Mahasiswa</div>
+          <h4>Moh Habib Jakiya</h4>
+          <p>Pengembang sistem dan implementasi algoritma Naive Bayes</p>
+        </div>
+        <div class="lp-team-card">
+          <img class="lp-team-card__avatar lp-team-card__avatar--photo" src="https://i.ibb.co/DPcQcZDN/ilzam.jpg"
+            alt="Mohammad Ilzam">
+          <div class="lp-team-card__badge">Mahasiswa</div>
+          <h4>Mohammad Ilzam</h4>
+          <p>Pengembang frontend dan desain antarmuka pengguna sistem</p>
+        </div>
+        <div class="lp-team-card">
+          <img class="lp-team-card__avatar lp-team-card__avatar--photo" src="https://i.ibb.co/sJwD7P9L/radit.jpg"
+            alt="Raditya Rinda M.">
+          <div class="lp-team-card__badge">Mahasiswa</div>
+          <h4>Raditya Rinda M.</h4>
+          <p>Pengembang backend dan pengelolaan dataset training sampah</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── CTA ── -->
+    <section class="lp-cta-wrap">
+      <div class="lp-cta">
+        <div class="lp-cta__deco lp-cta__deco--1">♻️</div>
+        <div class="lp-cta__deco lp-cta__deco--2">🌿</div>
+        <div class="lp-cta__inner">
+          <div class="lp-cta__tag">🚀 Mulai Sekarang</div>
+          <h2>Siap Mengklasifikasikan Sampah Anda?</h2>
+          <p>Daftar gratis sekarang dan mulai gunakan sistem klasifikasi sampah berbasis Naive Bayes. Gratis dan mudah
+            digunakan.</p>
+          <div class="lp-cta__btns">
+            <button class="lp-btn lp-btn--white lp-btn--lg" onclick="openAuthPage('register')">📝 Daftar
+              Sekarang</button>
+            <button class="lp-btn lp-btn--outline-white lp-btn--lg" onclick="openAuthPage('login')">Sudah punya akun?
+              Masuk</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="lp-footer">
+      <div class="lp-footer__inner">
+        <div class="lp-footer__grid">
+          <div class="lp-footer__brand">
+            <h3>♻️ EcoSort</h3>
+            <p>Sistem Klasifikasi Pengelolaan Sampah berbasis web menggunakan Naive Bayes Classifier. Membantu
+              menentukan pengelolaan sampah yang tepat dan memberikan edukasi kepada pengguna.</p>
+          </div>
+          <div class="lp-footer__col">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><span onclick="scrollToSection('hero')">Beranda</span></li>
+              <li><span onclick="scrollToSection('features')">Fitur</span></li>
+              <li><span onclick="scrollToSection('how-it-works')">Cara Kerja</span></li>
+              <li><span onclick="scrollToSection('team')">Tim</span></li>
+            </ul>
+          </div>
+          <div class="lp-footer__col">
+            <h4>Akun</h4>
+            <ul>
+              <li><span onclick="openAuthPage('login')">Masuk</span></li>
+              <li><span onclick="openAuthPage('register')">Daftar</span></li>
+            </ul>
+          </div>
+          <div class="lp-footer__col">
+            <h4>Kategori</h4>
+            <ul>
+              <li><span>🌿 Kompos</span></li>
+              <li><span>♻️ Daur Ulang</span></li>
+              <li><span>🏗️ TPA</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="lp-footer__bottom">
+          © 2025 EcoSort — Sistem Klasifikasi Sampah · Naive Bayes Classifier
+        </div>
+      </div>
+    </footer>
+  </div><!-- end #landing-page -->
+
+
+  <!-- ═══════════════════════════ AUTH PAGE ═══════════════════════════ -->
+  <div id="auth-page" style="display:none">
+    <div class="auth-page">
+      <div class="auth-page__left">
+        <div class="auth-page__left-inner">
+          <a class="auth-page__logo" href="#" onclick="backToLanding()">
+            <div class="auth-page__logo-icon">♻️</div>
+            <span>EcoSort</span>
+          </a>
+          <h2>Klasifikasi Sampah<br>Lebih Cerdas dengan<br><span>Naive Bayes</span></h2>
+          <p>Sistem otomatis menentukan jenis pengelolaan sampah yang tepat — Kompos, Daur Ulang, atau TPA.</p>
+          <div class="auth-page__features">
+            <div class="auth-page__feat"><span>✅</span> Klasifikasi otomatis berbasis AI</div>
+            <div class="auth-page__feat"><span>✅</span> Edukasi pengelolaan sampah</div>
+            <div class="auth-page__feat"><span>✅</span> Riwayat hasil klasifikasi</div>
+            <div class="auth-page__feat"><span>✅</span> Panel admin lengkap</div>
+          </div>
+          <button class="auth-page__back" onclick="backToLanding()">← Kembali ke Beranda</button>
+        </div>
+      </div>
+      <div class="auth-page__right">
+        <div class="auth-card">
+          <div class="auth-card__logo">
+            <div class="auth-card__icon">♻️</div>
+            <h2>Selamat Datang</h2>
+            <p>Sistem Klasifikasi Sampah EcoSort</p>
+          </div>
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Masuk</button>
+            <button class="auth-tab" data-tab="register">Daftar</button>
+          </div>
+          <div class="auth-form active" id="form-login">
+            <div class="auth-field">
+              <label>Username</label>
+              <input type="text" id="login-username" placeholder="Masukkan username" autocomplete="username">
+            </div>
+            <div class="auth-field">
+              <label>Password</label>
+              <input type="password" id="login-password" placeholder="Masukkan password"
+                autocomplete="current-password">
+            </div>
+            <button class="auth-submit" id="btn-login">Masuk ke Sistem</button>
+          </div>
+          <div class="auth-form" id="form-register">
+            <div class="auth-field">
+              <label>Nama Lengkap</label>
+              <input type="text" id="reg-name" placeholder="Masukkan nama lengkap">
+            </div>
+            <div class="auth-field">
+              <label>Username</label>
+              <input type="text" id="reg-username" placeholder="Buat username unik">
+            </div>
+            <div class="auth-field">
+              <label>Password</label>
+              <input type="password" id="reg-password" placeholder="Minimal 4 karakter">
+            </div>
+            <div class="auth-field">
+              <label>Role</label>
+              <select id="reg-role">
+                <option value="user">Pengguna (User)</option>
+                <option value="admin">Administrator (Admin)</option>
+              </select>
+            </div>
+            <button class="auth-submit" id="btn-register">Buat Akun</button>
+          </div>
+          <div class="auth-msg" id="auth-message"></div>
+          <div class="auth-defaults">
+            <strong>Akun default:</strong><br>
+            Admin: <code>admin</code> / <code>admin123</code> &nbsp;·&nbsp;
+            User: <code>user</code> / <code>user123</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════ APP LAYOUT ═══════════════════════════ -->
+  <div class="app-layout" id="app-layout">
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle sidebar">☰</button>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">♻️</div>
+          <h3>EcoSort</h3>
+        </div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-name" id="sidebar-username">—</div>
+        <div class="user-role" id="sidebar-role-text">—</div>
+        <span class="role-badge" id="sidebar-role-badge">—</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Menu Utama</div>
+        <button class="nav-item active" data-page="beranda"><span class="nav-icon">🏠</span> Beranda</button>
+        <button class="nav-item" data-page="klasifikasi"><span class="nav-icon">📝</span> Klasifikasi</button>
+        <button class="nav-item" data-page="data-training"><span class="nav-icon">📊</span> Data Training</button>
+        <button class="nav-item" data-page="data-uji"><span class="nav-icon">📋</span> Data Uji</button>
+        <div class="nav-section-title admin-only">Admin</div>
+        <button class="nav-item admin-only" data-page="proses-nb"><span class="nav-icon">🔬</span> Proses Naive
+          Bayes</button>
+        <div class="nav-section-title">Informasi</div>
+        <button class="nav-item" data-page="panduan"><span class="nav-icon">📖</span> Panduan</button>
+        <button class="nav-item" data-page="tentang"><span class="nav-icon">ℹ️</span> Tentang</button>
+        <button class="nav-item" data-page="pengembang"><span class="nav-icon">👨‍💻</span> Pengembang</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="btn-logout"><span class="nav-icon">🚪</span> Keluar</button>
+      </div>
+    </aside>
+
+    <div class="main-content">
+
+      <!-- PAGE: BERANDA -->
+      <div class="page-section active" id="page-beranda">
+        <div class="page-topbar">
+          <h1>🏠 Beranda</h1>
+          <p>Dashboard sistem klasifikasi sampah</p>
+        </div>
+        <div class="page-body">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:var(--accent-light)">📊</div>
+              <div class="stat-value" id="stat-total">0</div>
+              <div class="stat-label">Total Training</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:var(--kompos-bg)">🌿</div>
+              <div class="stat-value" id="stat-kompos">0</div>
+              <div class="stat-label">Kompos</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:var(--daur-bg)">♻️</div>
+              <div class="stat-value" id="stat-daur">0</div>
+              <div class="stat-label">Daur Ulang</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:var(--tpa-bg)">🏗️</div>
+              <div class="stat-value" id="stat-tpa">0</div>
+              <div class="stat-label">TPA</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#ede9fe">🧪</div>
+              <div class="stat-value" id="stat-test">0</div>
+              <div class="stat-label">Data Uji</div>
+            </div>
+          </div>
+          <div class="app-welcome-banner">
+            <div class="app-welcome-banner__text">
+              <h3>Selamat datang di EcoSort 👋</h3>
+              <p>Gunakan menu <strong>Klasifikasi</strong> untuk mulai mengklasifikasikan sampah. Klik hasil untuk
+                melihat edukasi lengkap.</p>
+            </div>
+            <button class="btn-primary" onclick="navigateTo('klasifikasi')" style="white-space:nowrap">⚡ Mulai
+              Klasifikasi</button>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="icon">🎯</span> Tentang Sistem</div>
+            <p style="font-size:14px;line-height:1.8;color:var(--text2)">
+              <strong>EcoSort</strong> adalah sistem klasifikasi sampah berbasis web menggunakan metode <strong>Naive
+                Bayes Classifier</strong>. Sistem mengklasifikasikan sampah ke tiga kategori: <strong
+                style="color:var(--kompos)">Kompos</strong>, <strong style="color:var(--daur)">Daur Ulang</strong>, dan
+              <strong style="color:var(--tpa)">TPA</strong>. Selain hasil klasifikasi, sistem juga memberikan edukasi
+              tentang cara pengelolaan sampah yang benar.
+            </p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- PAGE: KLASIFIKASI -->
+      <div class="page-section" id="page-klasifikasi">
+        <div class="page-topbar">
+          <h1>📝 Klasifikasi Sampah</h1>
+          <p>Masukkan data sampah untuk mengetahui kategori pengelolaannya</p>
+        </div>
+        <div class="page-body">
+          <div class="card">
+            <div class="card-title"><span class="icon">📝</span> Input Data Sampah</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>V1 — Berat (gram)</label>
+                <input type="number" id="input-berat" placeholder="Contoh: 130" min="1">
+              </div>
+              <div class="form-group">
+                <label>V2 — Jenis Sampah</label>
+                <select id="input-jenis">
+                  <option value="Organik">Sampah Organik</option>
+                  <option value="Anorganik">Sampah Anorganik</option>
+                  <option value="Residu">Sampah Residu</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>V3 — Tingkat Bau</label>
+                <select id="input-bau">
+                  <option value="1">1 – Tidak Berbau</option>
+                  <option value="3">3 – Cukup Berbau</option>
+                  <option value="5">5 – Sangat Berbau</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>V4 — Tekstur</label>
+                <select id="input-tekstur">
+                  <option value="1">1 – Kering / Keras</option>
+                  <option value="3">3 – Sedang</option>
+                  <option value="5">5 – Lembek / Basah</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>V5 — Warna</label>
+                <select id="input-warna">
+                  <option value="1">1 – Cerah / Normal</option>
+                  <option value="3">3 – Agak Gelap</option>
+                  <option value="5">5 – Gelap / Kehitaman</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <div style="height:18px"></div>
+                <button class="btn-primary btn-full" onclick="doClassify()">⚡ Hitung Klasifikasi</button>
+              </div>
+            </div>
+          </div>
+          <div class="result-banner" id="user-result-banner">
+            <div class="result-label-small">Hasil Klasifikasi</div>
+            <div class="result-class" id="user-result-class">—</div>
+            <div class="result-desc" id="user-result-desc">—</div>
+            <div class="result-click-hint">💡 Klik untuk melihat penjelasan lengkap (definisi, ciri-ciri, cara
+              pengelolaan)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: DATA TRAINING -->
+      <div class="page-section" id="page-data-training">
+        <div class="page-topbar">
+          <h1>📊 Data Training</h1>
+          <p>Dataset pelatihan model (<span id="training-count">0</span> data)</p>
+        </div>
+        <div class="page-body">
+          <div class="card" id="admin-add-training" style="display:none">
+            <div class="card-title"><span class="icon">➕</span> Tambah Data Training (Admin)</div>
+            <div class="form-grid">
+              <div class="form-group"><label>Berat (gram)</label><input type="number" id="add-berat" placeholder="130"
+                  min="1"></div>
+              <div class="form-group"><label>Jenis Sampah</label><input type="text" id="add-jenis"
+                  placeholder="Sampah Organik"></div>
+              <div class="form-group"><label>Bau</label><select id="add-bau">
+                  <option value="1">1 – Tidak Berbau</option>
+                  <option value="3">3 – Cukup Berbau</option>
+                  <option value="5">5 – Sangat Berbau</option>
+                </select></div>
+              <div class="form-group"><label>Tekstur</label><select id="add-tekstur">
+                  <option value="1">1 – Kering</option>
+                  <option value="3">3 – Sedang</option>
+                  <option value="5">5 – Lembek</option>
+                </select></div>
+              <div class="form-group"><label>Warna</label><select id="add-warna">
+                  <option value="1">1 – Cerah</option>
+                  <option value="3">3 – Agak Gelap</option>
+                  <option value="5">5 – Gelap</option>
+                </select></div>
+              <div class="form-group"><label>Label Kelas</label><select id="add-label">
+                  <option value="Kompos">Kompos</option>
+                  <option value="Daur Ulang">Daur Ulang</option>
+                  <option value="TPA">TPA</option>
+                </select></div>
+              <div class="form-group span2"><button class="btn-primary btn-full" onclick="addTrainingData()">➕ Tambah
+                  Data</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="icon">📊</span> Tabel Data Training</div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Berat</th>
+                    <th>Jenis</th>
+                    <th>Bau</th>
+                    <th>Tekstur</th>
+                    <th>Warna</th>
+                    <th>Label</th>
+                  </tr>
+                </thead>
+                <tbody id="training-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- PAGE: DATA UJI -->
+      <div class="page-section" id="page-data-uji">
+        <div class="page-topbar">
+          <h1>📋 Riwayat Data Uji</h1>
+          <p>Riwayat klasifikasi (<span id="test-count">0</span> data)</p>
+        </div>
+        <div class="page-body">
+          <div class="card">
+            <div class="card-title"><span class="icon">📋</span> Tabel Data Uji</div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Waktu</th>
+                    <th>Berat</th>
+                    <th>Jenis</th>
+                    <th>Bau</th>
+                    <th>Tekstur</th>
+                    <th>Warna</th>
+                    <th>Hasil</th>
+                  </tr>
+                </thead>
+                <tbody id="test-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: PROSES NB -->
+      <div class="page-section" id="page-proses-nb">
+        <div class="page-topbar">
+          <h1>🔬 Proses Perhitungan Naive Bayes</h1>
+          <p>Detail langkah perhitungan klasifikasi terakhir</p>
+        </div>
+        <div class="page-body">
+          <div class="card">
+            <div class="card-title"><span class="icon">🔢</span> Langkah Perhitungan</div>
+            <div class="steps-wrapper" id="admin-steps-wrapper">
+              <p style="color:var(--muted);text-align:center;padding:32px">Belum ada klasifikasi. Lakukan klasifikasi
+                terlebih dahulu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: PANDUAN -->
+      <div class="page-section" id="page-panduan">
+        <div class="page-topbar">
+          <h1>📖 Panduan Penggunaan</h1>
+          <p>Langkah-langkah menggunakan sistem EcoSort</p>
+        </div>
+        <div class="page-body">
+          <div class="card">
+            <div class="guide-step">
+              <div class="guide-num">1</div>
+              <div class="guide-content">
+                <h4>Login ke Sistem</h4>
+                <p>Masuk menggunakan akun yang sudah terdaftar. Jika belum punya akun, klik "Daftar" untuk membuat akun
+                  baru. Pilih role: User atau Admin.</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-num">2</div>
+              <div class="guide-content">
+                <h4>Buka Menu Klasifikasi</h4>
+                <p>Klik menu "Klasifikasi" di sidebar kiri untuk membuka halaman input data sampah.</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-num">3</div>
+              <div class="guide-content">
+                <h4>Isi Data Sampah</h4>
+                <p>Masukkan data sesuai karakteristik sampah:</p>
+                <ul>
+                  <li><strong>Berat:</strong> dalam satuan gram</li>
+                  <li><strong>Jenis:</strong> Organik, Anorganik, atau Residu</li>
+                  <li><strong>Bau:</strong> 1 (tidak berbau) – 5 (sangat berbau)</li>
+                  <li><strong>Tekstur:</strong> 1 (kering) – 5 (lembek/basah)</li>
+                  <li><strong>Warna:</strong> 1 (cerah) – 5 (gelap/kehitaman)</li>
+                </ul>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-num">4</div>
+              <div class="guide-content">
+                <h4>Klik Hitung Klasifikasi</h4>
+                <p>Klik tombol "Hitung Klasifikasi". Sistem akan memproses data menggunakan algoritma Naive Bayes dan
+                  menampilkan hasilnya.</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-num">5</div>
+              <div class="guide-content">
+                <h4>Lihat Hasil dan Penjelasan</h4>
+                <p>Hasil muncul sebagai banner berwarna. <strong>Klik banner tersebut</strong> untuk membuka penjelasan
+                  lengkap: definisi, ciri-ciri, dan cara pengelolaan sampah yang tepat.</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-num">6</div>
+              <div class="guide-content">
+                <h4>Lihat Riwayat dan Proses</h4>
+                <p>Buka "Data Uji" untuk melihat seluruh riwayat klasifikasi. Admin juga bisa melihat detail proses
+                  perhitungan di menu "Proses Naive Bayes".</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: TENTANG -->
+      <div class="page-section" id="page-tentang">
+        <div class="page-topbar">
+          <h1>ℹ️ Tentang Website</h1>
+          <p>Informasi tentang sistem EcoSort</p>
+        </div>
+        <div class="page-body">
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-title"><span class="icon">🎓</span> Latar Belakang</div>
+            <p style="font-size:14px;line-height:1.8;color:var(--text2)">Pengelolaan sampah yang tidak tepat menyebabkan
+              pencemaran lingkungan dan pemborosan sumber daya. Pemilahan sampah berdasarkan karakteristiknya merupakan
+              kunci pengelolaan yang efektif. Sistem ini dikembangkan untuk membantu masyarakat mengklasifikasikan
+              sampah secara otomatis berbasis kecerdasan buatan.</p>
+          </div>
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-title"><span class="icon">🧠</span> Metode Naive Bayes</div>
+            <p style="font-size:14px;line-height:1.8;color:var(--text2)"><strong>Naive Bayes Classifier</strong> adalah
+              algoritma klasifikasi berdasarkan Teorema Bayes dengan asumsi independensi antar fitur. Sistem menggunakan
+              5 variabel: Berat (didiskretisasi), Jenis, Bau, Tekstur, dan Warna dengan <strong>Laplace
+                Smoothing</strong> untuk menghindari probabilitas nol.</p>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="icon">🎯</span> Tujuan</div>
+            <ul style="font-size:14px;line-height:1.8;color:var(--text2);padding-left:20px">
+              <li>Mengklasifikasikan sampah ke kategori <strong>Kompos</strong>, <strong>Daur Ulang</strong>, atau
+                <strong>TPA</strong>
+              </li>
+              <li>Membantu masyarakat menentukan pengelolaan sampah yang tepat</li>
+              <li>Memberikan edukasi tentang ciri-ciri dan cara pengelolaan setiap jenis sampah</li>
+              <li>Mendukung program pengelolaan sampah berkelanjutan</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: PENGEMBANG -->
+      <div class="page-section" id="page-pengembang">
+        <div class="page-topbar">
+          <h1>👨‍💻 Tim Pengembang</h1>
+          <p>Orang-orang di balik pengembangan EcoSort</p>
+        </div>
+        <div class="page-body">
+          <div class="team-grid">
+            <div class="team-card">
+              <img class="team-avatar team-avatar--photo" src="https://i.ibb.co/whTZg10H/dosen.jpg" alt="Yumarlin MZ">
+              <h4>Yumarlin MZ</h4>
+              <div class="team-role">Dosen Pembimbing</div>
+              <div class="team-badge" style="background:var(--green-bg);color:var(--green)">Dosen</div>
+            </div>
+            <div class="team-card">
+              <img class="team-avatar team-avatar--photo" src="https://i.ibb.co/fG4FjRg5/habib.jpg" alt="Moh Habib Jakiya">
+              <h4>Moh Habib Jakiya</h4>
+              <div class="team-role">Pengembang</div>
+              <div class="team-badge" style="background:var(--accent-light);color:var(--accent)">Mahasiswa</div>
+            </div>
+            <div class="team-card">
+              <img class="team-avatar team-avatar--photo" src="https://i.ibb.co/DPcQcZDN/ilzam.jpg" alt="Mohammad Ilzam">
+              <h4>Mohammad Ilzam</h4>
+              <div class="team-role">Pengembang</div>
+              <div class="team-badge" style="background:var(--blue-bg);color:var(--blue)">Mahasiswa</div>
+            </div>
+            <div class="team-card">
+              <img class="team-avatar team-avatar--photo" src="https://i.ibb.co/sJwD7P9L/radit.jpg" alt="Raditya Rinda M.">
+              <h4>Raditya Rinda M.</h4>
+              <div class="team-role">Pengembang</div>
+              <div class="team-badge" style="background:var(--amber-bg);color:var(--amber)">Mahasiswa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="app-footer">EcoSort — Sistem Klasifikasi Sampah · Naive Bayes © 2025</footer>
+    </div>
+  </div>
+
+  <!-- ── DETAIL MODAL ── -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-title" id="modal-title"></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
